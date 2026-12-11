@@ -54,12 +54,12 @@ Log in with your **Admin** or **Super Admin** account, open **Profile**, and cli
 |---|---|---|---|---|
 | 1 | POST | `/files/upload/` | Form field | Required for Reseller keys |
 | 2 | POST | `/files/upload-from-url/` | JSON body field | Required for Reseller keys |
-| 3 | GET | `/files/status/{file_id}` | Query parameter `?tenant_id=` | Optional |
-| 4 | POST | `/jobs/` | JSON body field | Optional |
-| 5 | GET | `/jobs/{job_id}` | Query parameter `?tenant_id=` | Optional |
-| 6 | POST | `/report/` | JSON body field | Optional |
-| 7 | GET | `/report/{job_id}` | Query parameter `?tenant_id=` | Optional |
-| 8 | POST | `/files/re-upload/{file_id}` | Optional JSON body field | Optional |
+| 3 | GET | `/files/status/{file_id}` | Query parameter `?tenant_id=` | Required for Reseller keys |
+| 4 | POST | `/jobs/` | JSON body field | Required for Reseller keys |
+| 5 | GET | `/jobs/{job_id}` | Query parameter `?tenant_id=` | Required for Reseller keys |
+| 6 | POST | `/report/` | JSON body field | Required for Reseller keys |
+| 7 | GET | `/report/{job_id}` | Query parameter `?tenant_id=` | Required for Reseller keys |
+| 8 | POST | `/files/re-upload/{file_id}` | Optional JSON body field | Required for Reseller keys |
 
 > Use the **same** `tenant_id` for every step of one file's lifecycle (upload, status, job, report). A file belongs to the tenant it was uploaded for, so calls with a different `tenant_id` won't find it.
 
