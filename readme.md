@@ -28,8 +28,20 @@ This guide is written so that **anyone** can call these APIs. Just follow the st
    - [Endpoint 7 — Get the score report](#endpoint-7--get-the-score-report)
    - [Endpoint 8 — Re-upload a failed file](#endpoint-8--re-upload-a-failed-file)
    - [Common errors (all endpoints)](#common-errors-all-endpoints)
-10. [Understanding errors](#10-understanding-errors)
-11. [FAQ](#11-faq)
+
+10. **Tenant master keys** (separate guides)
+    - [Using a tenant master key](tenant_master_key/tenant-master-key.md)
+      - [How to get a tenant master key](tenant_master_key/tenant-master-key.md#how-to-get-a-tenant-master-key)
+      - [How it works](tenant_master_key/tenant-master-key.md#how-it-works)
+      - [Where to send `tenant_id` for each endpoint](tenant_master_key/tenant-master-key.md#where-to-send-tenant_id-for-each-endpoint)
+      - [Master key examples](tenant_master_key/tenant-master-key.md#master-key-examples)
+      - [Errors specific to master keys](tenant_master_key/tenant-master-key.md#errors-specific-to-master-keys)
+      - [Master key FAQ](tenant_master_key/tenant-master-key.md#master-key-faq)
+    - [Managing tenants, users and credits](tenant_master_key/tmk-management-apis.md)
+11. **Webhooks** (Separate Guide)
+    - [Webhook Flow](webhooks/webhook-development-and-integration.md)
+12. [Understanding errors](#10-understanding-errors)
+13. [FAQ](#11-faq)
 
 ---
 
@@ -67,7 +79,9 @@ This guide focuses on **how to call the API**. Once your chosen language is inst
 
 An **API Key** is like a password that proves you are allowed to use the API. You send it with every request so the API knows the calls are coming from you.
 
-> ℹ️ **Note:** API keys are always generated for a **User**-role account. As a Customer (Admin / Super Admin), you create keys for the users under you and share the key with that user to use; if you want to use the API yourself, create your own User account and generate a key for it. If you are a User, your Customer generates your key and shares it with you.
+> ℹ️ **Note:** User API keys are always generated for a **User**-role account. As a Customer (Admin / Super Admin), you create keys for the users under you and share the key with that user to use; if you want to use the API yourself, create your own User account and generate a key for it. If you are a User, your Customer generates your key and shares it with you.
+>
+> **Tenant master keys** are a separate kind of key (they start with `aod-tmk-`) and belong to a tenant, not a user. A **Customer** master key can process files for its own tenant and manage its Users and Admins. A **Reseller** master key can manage Users, Admins and tenants, but **cannot process files for its own tenant**. It can process files only on behalf of its child tenants. A master key can also act for its child tenants, if this permission has been granted by AOD. See [Using a tenant master key](#using-a-tenant-master-key).
 
 Follow these steps to generate a key:
 
